@@ -1,0 +1,27 @@
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터 / IDE 설정
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 의존성 / 빌드 결과물
+node_modules/
+dist/
+build/
+
+# 로그 및 임시 파일
+*.log
+*.tmp
+
+# 환경 변수 / 비밀 정보
+.env
+.env.*
+
+# Claude Code 로컬 설정
+.claude/settings.local.json

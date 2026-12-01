@@ -1,0 +1,141 @@
+/* Tailwind(CDN)로 표현하기 번거로운 공통 스타일 */
+
+/* ---------- 헤더 네비게이션 링크 ---------- */
+.nav-link {
+  padding: 0.5rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #475569;
+  transition: color 0.2s, background-color 0.2s;
+}
+.nav-link:hover { color: #2563eb; background: #eff6ff; }
+.nav-link.active { color: #2563eb; background: #dbeafe; font-weight: 600; }
+.dark .nav-link { color: #cbd5e1; }
+.dark .nav-link:hover { color: #93c5fd; background: rgba(30, 58, 138, 0.35); }
+.dark .nav-link.active { color: #93c5fd; background: rgba(30, 58, 138, 0.5); }
+
+/* 앵커 이동 시 고정 헤더에 가려지지 않도록 */
+section[id] { scroll-margin-top: 4rem; }
+
+/* ---------- 섹션 제목 ---------- */
+.section-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #2563eb;
+}
+.dark .section-eyebrow { color: #60a5fa; }
+.section-title {
+  margin-top: 0.4rem;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+.dark .section-title { color: #fff; }
+@media (min-width: 640px) { .section-title { font-size: 2.5rem; } }
+
+/* ---------- About 정보 카드 ---------- */
+.info-card {
+  padding: 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.info-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -10px rgba(37, 99, 235, 0.25); }
+.info-card dt { font-size: 0.8rem; font-weight: 600; color: #64748b; }
+.info-card dd { margin-top: 0.25rem; font-size: 1.15rem; font-weight: 700; color: #0f172a; }
+.dark .info-card { background: #0f172a; border-color: #1e293b; }
+.dark .info-card dt { color: #94a3b8; }
+.dark .info-card dd { color: #fff; }
+
+/* ---------- Skills 카드 ---------- */
+.skill-card {
+  padding: 1.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -12px rgba(15, 23, 42, 0.18); }
+.skill-card h3 { margin-top: 1rem; font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+.skill-card p { margin-top: 0.4rem; font-size: 0.95rem; line-height: 1.6; color: #64748b; }
+.skill-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.9rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.dark .skill-card { background: #0f172a; border-color: #1e293b; }
+.dark .skill-card h3 { color: #fff; }
+.dark .skill-card p { color: #94a3b8; }
+
+/* ---------- Project 카드 ---------- */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: #93c5fd;
+  box-shadow: 0 20px 40px -16px rgba(37, 99, 235, 0.3);
+}
+.dark .project-card { background: #0f172a; border-color: #1e293b; }
+.dark .project-card:hover { border-color: #3b82f6; }
+
+/* ---------- Hero 배경 블롭 ---------- */
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  pointer-events: none;
+  animation: float 9s ease-in-out infinite;
+}
+.blob + .blob { animation-delay: -4s; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(24px) scale(1.06); }
+}
+
+/* ---------- 타이핑 커서 ---------- */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: #2563eb;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- 스크롤 등장 효과 (JS 사용 가능할 때만 숨김 처리) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- 토스트 ---------- */
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 움직임 줄이기 설정 존중 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .blob, .caret { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .project-card, .skill-card, .info-card { transition: none; }
+}
